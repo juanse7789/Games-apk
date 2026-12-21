@@ -1,7 +1,228 @@
-Games APK body { background-color: #10101a; color: white; font-family: Arial, sans-serif; margin: 0; text-align: center; } header { background-color: #19192b; padding: 25px; } h1 { color: #00e5ff; font-size: 35px; } .contenedor { padding: 25px; } .juego { background-color: #202036; border-radius: 15px; padding: 25px; margin: 20px auto; max-width: 350px; } button { background-color: #00e5ff; border: none; padding: 12px 25px; border-radius: 8px; font-weight: bold; }
-GAMES APK
-Tu espacio de juegos Android
-Bienvenido a Games APK
-Próximamente encontrarás aquí tus juegos favoritos.
-🎮 Próximamente
-Estamos preparando nuestro catálogo.
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAMES APK</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #050b18;
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 45px 15px 30px;
+    background: linear-gradient(135deg, #07152d, #003b70);
+    border-bottom: 2px solid #00bfff;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 38px;
+    color: #00c8ff;
+    letter-spacing: 3px;
+    text-shadow: 0 0 15px #008cff;
+}
+
+header p {
+    color: #b8d9ee;
+    margin-top: 12px;
+}
+
+.contenedor {
+    max-width: 900px;
+    margin: auto;
+    padding: 30px 18px;
+}
+
+.busqueda {
+    width: 100%;
+    padding: 17px;
+    border: 2px solid #008cff;
+    border-radius: 12px;
+    background: #0d1930;
+    color: white;
+    font-size: 16px;
+    outline: none;
+    box-shadow: 0 0 12px #004c80;
+}
+
+.busqueda:focus {
+    border-color: #00d9ff;
+}
+
+h2 {
+    color: #00c8ff;
+    margin-top: 35px;
+}
+
+#catalogo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.juego {
+    background: #101e36;
+    border: 1px solid #087cc2;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 0 12px #002d50;
+}
+
+.juego h3 {
+    color: #00c8ff;
+    margin-top: 0;
+}
+
+.juego p {
+    color: #c4d5e5;
+}
+
+.boton {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 11px 18px;
+    background: #008cff;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.boton:hover {
+    background: #00bfff;
+}
+
+#mensaje {
+    color: #a9c8df;
+    text-align: center;
+    padding: 30px 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64849e;
+    border-top: 1px solid #123454;
+    margin-top: 50px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>GAMES APK</h1>
+    <p>Tu espacio para descubrir juegos Android</p>
+</header>
+
+<main class="contenedor">
+
+    <input
+        type="search"
+        id="busqueda"
+        class="busqueda"
+        placeholder="Buscar un juego..."
+        aria-label="Buscar un juego"
+    >
+
+    <h2>Catálogo de juegos</h2>
+
+    <section id="catalogo"></section>
+
+    <p id="mensaje">
+        Todavía no hay juegos en el catálogo.
+    </p>
+
+</main>
+
+<footer>
+    GAMES APK · Catálogo de juegos Android
+</footer>
+
+<script>
+
+// Agregá tus juegos dentro de esta lista.
+// Usá solamente archivos que tengas autorización para distribuir.
+
+const juegos = [
+    /*
+    {
+        nombre: "Nombre del juego",
+        descripcion: "Descripción del juego.",
+        categoria: "Acción",
+        version: "1.0",
+        descarga: "https://enlace-de-descarga.com/juego.apk"
+    }
+    */
+];
+
+const busqueda = document.getElementById("busqueda");
+const catalogo = document.getElementById("catalogo");
+const mensaje = document.getElementById("mensaje");
+
+function mostrarJuegos(texto = "") {
+    catalogo.innerHTML = "";
+
+    const encontrados = juegos.filter(juego =>
+        juego.nombre.toLowerCase().includes(texto.toLowerCase()) ||
+        juego.descripcion.toLowerCase().includes(texto.toLowerCase())
+    );
+
+    if (encontrados.length === 0) {
+        mensaje.textContent = juegos.length === 0
+            ? "Todavía no hay juegos en el catálogo."
+            : "No encontramos ningún juego con ese nombre.";
+        return;
+    }
+
+    mensaje.textContent = "";
+
+    encontrados.forEach(juego => {
+        const tarjeta = document.createElement("article");
+        tarjeta.className = "juego";
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = juego.nombre;
+
+        const descripcion = document.createElement("p");
+        descripcion.textContent = juego.descripcion;
+
+        const categoria = document.createElement("p");
+        categoria.textContent = "Categoría: " + juego.categoria;
+
+        const version = document.createElement("p");
+        version.textContent = "Versión: " + juego.version;
+
+        const boton = document.createElement("a");
+        boton.className = "boton";
+        boton.textContent = "Descargar";
+        boton.href = juego.descarga;
+        boton.target = "_blank";
+        boton.rel = "noopener noreferrer";
+
+        tarjeta.append(titulo, descripcion, categoria, version, boton);
+        catalogo.appendChild(tarjeta);
+    });
+}
+
+busqueda.addEventListener("input", () => {
+    mostrarJuegos(busqueda.value);
+});
+
+mostrarJuegos();
+
+</script>
+
+</body>
+</html>
